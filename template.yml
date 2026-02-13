@@ -137,6 +137,10 @@ Resources:
           Environment:
             - Name: OAUTH_SECRET
               Value: '1'
+            - Name: REDIS_HOST
+              Value: !GetAtt Cache.RedisEndpoint.Address
+            - Name: REDIS_PORT
+              Value: !GetAtt Cache.RedisEndpoint.Port
           LogConfiguration:
             LogDriver: awslogs
             Options:
@@ -243,6 +247,44 @@ Resources:
           Value: !Ref AWS::StackName
         - Key: Operating Hours
           Value: !FindInMap [ TagMap, !Ref Env, TagValue ]
+
+  CacheSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: !Join [ '', [ !Ref ServiceName, CacheSecurityGroup ] ]
+      VpcId: "{{resolve:secretsmanager:InternalVpcSettings:SecretString:vpcId}}"
+      SecurityGroupIngress:
+        - IpProtocol: -1
+          CidrIp: "{{resolve:secretsmanager:InternalVpcSettings:SecretString:vpcCidr}}"
+      Tags:
+        - Key: Name
+          Value: !Join [ ' ', [ !Ref ServiceName, Cache Security Group ] ]
+        - Key: Environment
+          Value: !Ref Env
+        - Key: CF Stack Creating
+          Value: !Ref AWS::StackName
+        - Key: Operating Hours
+          Value: !FindInMap [ TagMap, !Ref Env, TagValue ]
+
+  CacheSubnetGroup:
+    Type: AWS::ElastiCache::SubnetGroup
+    Properties:
+      Description: Subnet group for Redis cache
+      SubnetIds:
+        - "{{resolve:secretsmanager:InternalVpcSettings:SecretString:privateSubnetA}}"
+        - "{{resolve:secretsmanager:InternalVpcSettings:SecretString:privateSubnetB}}"
+        - "{{resolve:secretsmanager:InternalVpcSettings:SecretString:privateSubnetC}}"
+
+  Cache:
+    Type: AWS::ElastiCache::CacheCluster
+    Properties:
+      Engine: redis
+      NumCacheNodes: 1
+      CacheNodeType: !If [IsProduction, cache.t2.medium, cache.t2.small]
+      VpcSecurityGroupIds:
+        - !Ref CacheSecurityGroup
+      CacheSubnetGroupName: !Ref CacheSubnetGroup
+      TransitEncryptionEnabled: true
 
   Service:
     Type: AWS::ECS::Service
