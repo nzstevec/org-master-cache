@@ -62,3 +62,4 @@ artifacts:
     - application/build/**/*
     # - automated-testing/**/*
     # - buildspec-test-suite.yml
+    - env-configuration.json
