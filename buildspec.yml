@@ -1,0 +1,65 @@
+version: 0.2
+env:
+  variables:
+    S3_BUCKET: "nzqa.pipeline.artifact"
+    IMAGE_REPO_NAME: org-master-cache
+    AWS_ACCOUNT_ID: 716279406662
+    AWS_DEFAULT_REGION: ap-southeast-2
+phases:
+  install:
+    on-failure: ABORT
+    runtime-versions:
+      java: corretto21
+    commands:
+      - java --version
+      - pip install -r versioning/requirements.txt
+      - python versioning/readversion.py
+      - . ./versioninginfo
+      - export IMAGE_TAG="$NEW_VERSION"
+      - export DEFAULT_TAG="0.0.9999999999999999999911222"
+      - sed -i "s/$DEFAULT_TAG/$IMAGE_TAG/g" template.yml
+  build:
+    on-failure: ABORT
+    commands:
+      - echo Build started on `date`
+      - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - sudo chmod +x gradlew
+      - ./gradlew clean test bootjar
+      - ls -lah
+      - cd application
+      - mkdir build/dependency
+      - cd build/dependency
+      - jar -xf ../libs/*.jar
+      - cd ../../..
+      # - export CODEARTIFACT_AUTH_TOKEN=`aws codeartifact get-authorization-token --domain nzqa-java --domain-owner 230212963026 --query authorizationToken --output text`
+      - aws cloudformation package --template-file template.yml --s3-bucket ${S3_BUCKET} --output-template-file packaged-template.yml
+      - docker build -t $IMAGE_REPO_NAME:$IMAGE_TAG .
+      - docker tag $IMAGE_REPO_NAME:$IMAGE_TAG $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG
+      - ls -lah
+      #- cd functions
+      #- gradle sonar -Dsonar.host.url=$URL -Dsonar.login=$LOGIN -Dsonar.password=$PASSWORD -Dsonar.projectName=submissions
+  post_build:
+    on-failure: ABORT
+    commands:
+      - echo Entered the post_build phase on `date`
+      - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME:$IMAGE_TAG
+      - ls -al
+      - echo Finished the post_build phase on `date`
+# reports:
+#   portalsubmissions-report-coverage:
+#     files:
+#       - '**/*'
+#     base-directory: 'application/build/unit-test/jacoco'
+#     file-format: JACOCOXML
+#   portalsubmissions-report-test:
+#     files:
+#       - '**/*'
+#     base-directory: 'application/build/unit-test/junit'
+artifacts:
+  files:
+    - packaged-template.yml
+    # - buildspec-liquibase.yml
+    - application/src/main/resources/**/*
+    - application/build/**/*
+    # - automated-testing/**/*
+    # - buildspec-test-suite.yml

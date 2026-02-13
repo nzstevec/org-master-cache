@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: org-master-cache
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

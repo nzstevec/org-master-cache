@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id 'org.springframework.boot' version '4.0.2'
+    }
+}
+
+rootProject.name = 'org-master-cache'
+include('application', 'core', 'clientapi')
