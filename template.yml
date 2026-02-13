@@ -53,9 +53,6 @@ Parameters:
     Default: 60
     MinValue: 60
     ConstraintDescription: Must be at least 60 seconds
-  OrgMasterCacheServiceLogGroupName:
-    Type: String
-    Default: '/ecs/ecs-org-master-cache-httpLogGroup'
   MetricNamespace:
     Type: String
     Default: 'Alert_Monitor_Namespace'
@@ -383,7 +380,7 @@ Resources:
   ResponseTimeMetricFilter:
     Type: 'AWS::Logs::MetricFilter'
     Properties:
-      LogGroupName: !Ref OrgMasterCacheServiceLogGroupName
+      LogGroupName: !Ref LogGroup
       FilterPattern: >-
         { $.eventType ="DurationOf22775" }
       MetricTransformations:
