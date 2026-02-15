@@ -6,11 +6,21 @@ import nz.govt.nzqa.orgmastercache.canonicalmodels.model.COPApproval;
 
 public class PingService {
 
+    private final String redisHost;
+    private final int redisPort;
+
+    public PingService() {
+        this(System.getenv().getOrDefault("REDIS_HOST", "localhost"), parsePortStatic(System.getenv("REDIS_PORT")));
+    }
+
+    public PingService(String redisHost, int redisPort) {
+        this.redisHost = (redisHost == null || redisHost.isBlank()) ? "localhost" : redisHost;
+        this.redisPort = redisPort > 0 ? redisPort : 6379;
+    }
+
     public String message() {
         COPApproval copApproval = new COPApproval();
-        String host = System.getenv().getOrDefault("REDIS_HOST", "localhost");
-        int port = parsePort(System.getenv("REDIS_PORT"));
-        RedisClient client = RedisClient.create("redis://" + host + ":" + port);
+        RedisClient client = RedisClient.create("redis://" + redisHost + ":" + redisPort);
 
         try (StatefulRedisConnection<String, String> connection = client.connect()) {
             String value = connection.sync().get("mykey");
@@ -22,7 +32,7 @@ public class PingService {
         }
     }
 
-    private int parsePort(String rawPort) {
+    private static int parsePortStatic(String rawPort) {
         if (rawPort == null || rawPort.isBlank()) {
             return 6379;
         }
