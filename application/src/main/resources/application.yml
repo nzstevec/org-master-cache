@@ -1,6 +1,12 @@
 spring:
   application:
     name: org-master-cache
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AZURE_ISSUER_URI}
+          audiences: ${AZURE_APP_ID_URI}
 
 management:
   endpoints:

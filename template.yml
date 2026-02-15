@@ -81,6 +81,24 @@ Mappings:
       TagValue: "0700-1800/5"
     dev:
       TagValue: "0700-1800/5"
+  AzureAppIdMap:
+    dev:
+      Value: "api://1e0cf3f7-4b97-4619-992c-1a0df2290279"
+    test01:
+      Value: "api://1e0cf3f7-4b97-4619-992c-1a0df2290279"
+    pp2:
+      Value: "api://1e0cf3f7-4b97-4619-992c-1a0df2290279"
+    prod:
+      Value: "api://1e0cf3f7-4b97-4619-992c-1a0df2290279"
+  AzureIssuerUriMap:
+    dev:
+      Value: "https://sts.windows.net/6ba304a6-520a-4cdd-afbe-5a41919ed38a/"
+    test01:
+      Value: "https://sts.windows.net/6ba304a6-520a-4cdd-afbe-5a41919ed38a/"
+    pp2:
+      Value: "https://sts.windows.net/6ba304a6-520a-4cdd-afbe-5a41919ed38a/"
+    prod:
+      Value: "https://sts.windows.net/6ba304a6-520a-4cdd-afbe-5a41919ed38a/"
 
 Conditions:
   IsProduction: !Equals [ !Ref Env, "prod" ]
@@ -137,6 +155,10 @@ Resources:
           Environment:
             - Name: OAUTH_SECRET
               Value: '1'
+            - Name: AZURE_APP_ID_URI
+              Value: !FindInMap [ AzureAppIdMap, !Ref Env, Value ]
+            - Name: AZURE_ISSUER_URI
+              Value: !FindInMap [ AzureIssuerUriMap, !Ref Env, Value ]
             - Name: REDIS_HOST
               Value: !GetAtt Cache.RedisEndpoint.Address
             - Name: REDIS_PORT
