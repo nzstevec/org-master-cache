@@ -51,10 +51,6 @@ sourceSets {
     }
 }
 
-tasks.named('compileJava') {
-    dependsOn(tasks.named('generateCanonicalModelsClient'))
-}
-
 dependencies {
     api 'com.fasterxml.jackson.core:jackson-annotations:2.18.2'
     api 'jakarta.annotation:jakarta.annotation-api:3.0.0'
