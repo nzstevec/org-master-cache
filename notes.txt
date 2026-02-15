@@ -1,3 +1,9 @@
 git config --global protocol.codecommit.allow always
 
 git submodule add codecommit::ap-southeast-2://shared-schemas shared-schemas
+
+
+aws ec2 describe-vpcs --query "Vpcs[].{VpcId:VpcId,Cidrs:CidrBlockAssociationSet[].CidrBlock}" --output table
+aws ec2 describe-subnets --query "Subnets[].{SubnetId:SubnetId,VpcId:VpcId,Cidr:CidrBlock}" --output table
+
+check CidrIp before deployment

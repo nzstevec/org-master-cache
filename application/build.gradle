@@ -8,6 +8,7 @@ dependencies {
 
     implementation project(':core')
     implementation project(':clientapi')
+    implementation project(':canonical-models-client')
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'

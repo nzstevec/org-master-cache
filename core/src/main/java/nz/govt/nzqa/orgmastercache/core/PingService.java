@@ -2,10 +2,12 @@ package nz.govt.nzqa.orgmastercache.core;
 
 import io.lettuce.core.RedisClient;
 import io.lettuce.core.api.StatefulRedisConnection;
+import nz.govt.nzqa.orgmastercache.canonicalmodels.model.COPApproval;
 
 public class PingService {
 
     public String message() {
+        COPApproval copApproval = new COPApproval();
         String host = System.getenv().getOrDefault("REDIS_HOST", "localhost");
         int port = parsePort(System.getenv("REDIS_PORT"));
         RedisClient client = RedisClient.create("redis://" + host + ":" + port);
