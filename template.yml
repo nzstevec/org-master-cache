@@ -255,7 +255,7 @@ Resources:
       VpcId: "{{resolve:secretsmanager:InternalVpcSettings:SecretString:vpcId}}"
       SecurityGroupIngress:
         - IpProtocol: -1
-          CidrIp: "{{resolve:secretsmanager:InternalVpcSettings:SecretString:vpcCidr}}"
+          CidrIp: "172.16.1.1/32"
       Tags:
         - Key: Name
           Value: !Join [ ' ', [ !Ref ServiceName, Cache Security Group ] ]
