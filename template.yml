@@ -536,6 +536,8 @@ Resources:
       Environment:
         Variables:
           CACHING_QUEUE_URL: !Sub '{{resolve:ssm:/org/cloud-bridge/CachingQueueUrl}}'
+          REDIS_HOST: !GetAtt Cache.RedisEndpoint.Address
+          REDIS_PORT: !GetAtt Cache.RedisEndpoint.Port
       Code: lambda-caching-listener/build/libs/lambda-caching-listener.jar
       Tags:
         - Key: Product
