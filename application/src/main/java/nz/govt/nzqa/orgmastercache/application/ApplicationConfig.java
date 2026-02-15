@@ -9,6 +9,6 @@ public class ApplicationConfig {
 
     @Bean
     public PingService pingService() {
-        return () -> "org-master-cache is running";
+        return new PingService();
     }
 }
