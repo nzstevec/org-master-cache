@@ -284,7 +284,6 @@ Resources:
       VpcSecurityGroupIds:
         - !Ref CacheSecurityGroup
       CacheSubnetGroupName: !Ref CacheSubnetGroup
-      TransitEncryptionEnabled: true
 
   Service:
     Type: AWS::ECS::Service
