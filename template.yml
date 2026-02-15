@@ -464,4 +464,63 @@ Resources:
       Threshold: !Ref LoadBalancerLatencyMiliseconds
     DependsOn: LoadBalancer
 
-  
+  CachingQueueEventListenerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Join [ '', [ !Ref ServiceName, CachingQueueEventListenerRole ] ]
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: 'sts:AssumeRole'
+      Policies:
+        - PolicyName: !Join [ '', [ !Ref ServiceName, CachingQueueEventListenerPolicy ] ]
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogGroup
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:*
+              - Effect: Allow
+                Action:
+                  - sqs:ReceiveMessage
+                  - sqs:DeleteMessage
+                  - sqs:GetQueueAttributes
+                  - sqs:ChangeMessageVisibility
+                Resource: !Sub '{{resolve:ssm:/org/cloud-bridge/CachingQueueArn}}'
+      Tags:
+        - Key: Product
+          Value: org-master-cache
+        - Key: Team
+          Value: cxip
+
+  CachingQueueEventListenerFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Join [ '-', [ !Ref ServiceName, caching-queue-listener ] ]
+      Runtime: java21
+      Handler: nz.govt.nzqa.orgmastercache.lambda.CachingQueueEventHandler::handleRequest
+      Role: !GetAtt CachingQueueEventListenerRole.Arn
+      Timeout: 30
+      MemorySize: 512
+      Environment:
+        Variables:
+          CACHING_QUEUE_URL: !Sub '{{resolve:ssm:/org/cloud-bridge/CachingQueueUrl}}'
+      Code: lambda-caching-listener/build/libs/lambda-caching-listener.jar
+      Tags:
+        - Key: Product
+          Value: org-master-cache
+        - Key: Team
+          Value: cxip
+
+  CachingQueueEventListenerMapping:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      BatchSize: 10
+      Enabled: true
+      EventSourceArn: !Sub '{{resolve:ssm:/org/cloud-bridge/CachingQueueArn}}'
+      FunctionName: !Ref CachingQueueEventListenerFunction

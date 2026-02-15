@@ -9,4 +9,4 @@ pluginManagement {
 }
 
 rootProject.name = 'org-master-cache'
-include('application', 'core', 'clientapi')
+include('application', 'core', 'clientapi', 'lambda-caching-listener')

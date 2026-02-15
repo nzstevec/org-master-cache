@@ -24,7 +24,7 @@ phases:
       - echo Build started on `date`
       - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
       - sudo chmod +x gradlew
-      - ./gradlew clean test bootjar
+      - ./gradlew clean test bootjar :lambda-caching-listener:jar
       - ls -lah
       - cd application
       - mkdir build/dependency
