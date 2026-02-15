@@ -1,0 +1,3 @@
+[submodule "shared-schemas"]
+	path = shared-schemas
+	url = codecommit::ap-southeast-2://shared-schemas

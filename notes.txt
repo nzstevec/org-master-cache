@@ -1,0 +1,3 @@
+git config --global protocol.codecommit.allow always
+
+git submodule add codecommit::ap-southeast-2://shared-schemas shared-schemas
