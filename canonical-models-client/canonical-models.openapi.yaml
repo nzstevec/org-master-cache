@@ -1,0 +1,9 @@
+openapi: 3.0.3
+info:
+  title: Canonical Models
+  version: 1.0.0
+paths: {}
+components:
+  schemas:
+    CanonicalModelsRoot:
+      $ref: ../shared-schemas/schemas/canonical_models/canonical_models_generation.json

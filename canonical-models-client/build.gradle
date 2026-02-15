@@ -1,0 +1,61 @@
+plugins {
+    id 'java-library'
+    id 'org.openapi.generator' version '7.13.0'
+}
+
+def generatedOutputDir = "${projectDir}"
+
+task generateCanonicalModelsClient(type: org.openapitools.generator.gradle.plugin.tasks.GenerateTask) {
+    generatorName = 'java'
+    inputSpec = "${projectDir}/canonical-models.openapi.yaml"
+    outputDir = generatedOutputDir
+    invokerPackage = 'nz.govt.nzqa.orgmastercache.canonicalmodels'
+    apiPackage = 'nz.govt.nzqa.orgmastercache.canonicalmodels.api'
+    modelPackage = 'nz.govt.nzqa.orgmastercache.canonicalmodels.model'
+    typeMappings = [
+            set: 'List'
+    ]
+    instantiationTypes = [
+            set: 'ArrayList'
+    ]
+    importMappings = [
+            LinkedHashSet: 'java.util.ArrayList'
+    ]
+    configOptions = [
+            hideGenerationTimestamp                 : 'true',
+            dateLibrary                             : 'java8',
+            openApiNullable                         : 'false',
+            disallowAdditionalPropertiesIfNotPresent: 'false',
+            groupId                                 : "${group}",
+            library                                 : 'webclient',
+            licenseName                             : 'Unlicensed',
+            enumUnknownDefaultCase                  : 'false',
+            useJakartaEe                            : 'true'
+    ]
+    globalProperties = [
+            models    : '',
+            apis      : 'false',
+            supportingFiles: 'false',
+            apiDocs   : 'false',
+            modelDocs : 'false',
+            apiTests  : 'false',
+            modelTests: 'false'
+    ]
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "${projectDir}/src/main/java"
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn(tasks.named('generateCanonicalModelsClient'))
+}
+
+dependencies {
+    api 'com.fasterxml.jackson.core:jackson-annotations:2.18.2'
+    api 'jakarta.annotation:jakarta.annotation-api:3.0.0'
+}
