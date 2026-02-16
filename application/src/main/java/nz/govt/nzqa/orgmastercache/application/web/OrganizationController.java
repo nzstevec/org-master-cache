@@ -26,6 +26,7 @@ public class OrganizationController {
             @RequestParam(name = "organizationId") String organizationId
     ) {
         var res = new Organisation();
+        res.setOrganisationMasterID(organizationId);
         res.country("New Zealand");
         return res;
     }
