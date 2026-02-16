@@ -1,3 +1,4 @@
+src/main/java/nz/govt/nzqa/orgmastercache/canonicalmodels/model/AddContactInput.java
 src/main/java/nz/govt/nzqa/orgmastercache/canonicalmodels/model/COPApproval.java
 src/main/java/nz/govt/nzqa/orgmastercache/canonicalmodels/model/CanonicalModelsGeneration.java
 src/main/java/nz/govt/nzqa/orgmastercache/canonicalmodels/model/CanonicalModelsRoot.java

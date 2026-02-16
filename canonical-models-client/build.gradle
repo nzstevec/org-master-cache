@@ -41,6 +41,12 @@ task generateCanonicalModelsClient(type: org.openapitools.generator.gradle.plugi
             apiTests  : 'false',
             modelTests: 'false'
     ]
+
+    // Track externally referenced JSON schemas so generation reruns when they change.
+    inputs.files(
+            "${projectDir}/../shared-schemas/schemas/canonical_models/canonical_models_generation.json",
+            "${projectDir}/../shared-schemas/schemas/canonical_models/canonical_models.v1.schema.json"
+    )
 }
 
 sourceSets {

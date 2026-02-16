@@ -20,6 +20,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import nz.govt.nzqa.orgmastercache.canonicalmodels.model.AddContactInput;
 import nz.govt.nzqa.orgmastercache.canonicalmodels.model.COPApproval;
 import nz.govt.nzqa.orgmastercache.canonicalmodels.model.Organisation;
 import nz.govt.nzqa.orgmastercache.canonicalmodels.model.OrganisationAddress;
@@ -66,7 +67,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   CanonicalModelsGeneration.JSON_PROPERTY_QA_ACTIVITY,
   CanonicalModelsGeneration.JSON_PROPERTY_SCHOOL,
   CanonicalModelsGeneration.JSON_PROPERTY_SFP_ARRANGEMENT,
-  CanonicalModelsGeneration.JSON_PROPERTY_TERTIARY_PROVIDER
+  CanonicalModelsGeneration.JSON_PROPERTY_TERTIARY_PROVIDER,
+  CanonicalModelsGeneration.JSON_PROPERTY_ADD_CONTACT_INPUT
 })
 @JsonTypeName("canonical_models_generation")
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.13.0")
@@ -150,6 +152,10 @@ public class CanonicalModelsGeneration {
   public static final String JSON_PROPERTY_TERTIARY_PROVIDER = "tertiaryProvider";
   @jakarta.annotation.Nullable
   private TertiaryProvider tertiaryProvider;
+
+  public static final String JSON_PROPERTY_ADD_CONTACT_INPUT = "addContactInput";
+  @jakarta.annotation.Nullable
+  private AddContactInput addContactInput;
 
   public CanonicalModelsGeneration() {
   }
@@ -654,6 +660,31 @@ public class CanonicalModelsGeneration {
     this.tertiaryProvider = tertiaryProvider;
   }
 
+  public CanonicalModelsGeneration addContactInput(@jakarta.annotation.Nullable AddContactInput addContactInput) {
+    
+    this.addContactInput = addContactInput;
+    return this;
+  }
+
+  /**
+   * Get addContactInput
+   * @return addContactInput
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(JSON_PROPERTY_ADD_CONTACT_INPUT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public AddContactInput getAddContactInput() {
+    return addContactInput;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_ADD_CONTACT_INPUT)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAddContactInput(@jakarta.annotation.Nullable AddContactInput addContactInput) {
+    this.addContactInput = addContactInput;
+  }
+
 
   @Override
   public boolean equals(Object o) {
@@ -683,12 +714,13 @@ public class CanonicalModelsGeneration {
         Objects.equals(this.qaActivity, canonicalModelsGeneration.qaActivity) &&
         Objects.equals(this.school, canonicalModelsGeneration.school) &&
         Objects.equals(this.sfpArrangement, canonicalModelsGeneration.sfpArrangement) &&
-        Objects.equals(this.tertiaryProvider, canonicalModelsGeneration.tertiaryProvider);
+        Objects.equals(this.tertiaryProvider, canonicalModelsGeneration.tertiaryProvider) &&
+        Objects.equals(this.addContactInput, canonicalModelsGeneration.addContactInput);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(copApproval, organisation, organisationAddress, organisationIdentifier, organisationName, organisationRole, organisationRelationship, person, personAddress, personEmailAddress, personName, personRelationship, personRole, personPhoneNumber, provider, providerHeadOffice, qaActivity, school, sfpArrangement, tertiaryProvider);
+    return Objects.hash(copApproval, organisation, organisationAddress, organisationIdentifier, organisationName, organisationRole, organisationRelationship, person, personAddress, personEmailAddress, personName, personRelationship, personRole, personPhoneNumber, provider, providerHeadOffice, qaActivity, school, sfpArrangement, tertiaryProvider, addContactInput);
   }
 
   @Override
@@ -715,6 +747,7 @@ public class CanonicalModelsGeneration {
     sb.append("    school: ").append(toIndentedString(school)).append("\n");
     sb.append("    sfpArrangement: ").append(toIndentedString(sfpArrangement)).append("\n");
     sb.append("    tertiaryProvider: ").append(toIndentedString(tertiaryProvider)).append("\n");
+    sb.append("    addContactInput: ").append(toIndentedString(addContactInput)).append("\n");
     sb.append("}");
     return sb.toString();
   }
