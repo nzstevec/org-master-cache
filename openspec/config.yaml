@@ -1,0 +1,10 @@
+schema: spec-driven
+
+context: |
+  Tech stack: Java 21, Spring Boot 4.0.2, Gradle 8.14, Lettuce Redis client
+  Cloud: AWS (ECS Fargate, ElastiCache Redis, Lambda, SQS, CloudFormation)
+  Auth: Azure AD OAuth2 JWT resource server
+  Domain: NZQA organisation & contact master data caching service
+  Team: CXIP
+  Package root: nz.govt.nzqa.orgmastercache
+  See openspec/project.md for full project context

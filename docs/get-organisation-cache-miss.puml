@@ -1,0 +1,30 @@
+@startuml get-organisation-cache-miss
+
+title GET /organizations — Cache Miss Flow
+
+skinparam sequenceArrowThickness 2
+skinparam participantPadding 20
+skinparam boxPadding 10
+
+actor "API Client" as client
+participant "ALB\n(HTTPS :443)" as alb
+participant "OrganizationController\n(Spring Boot)" as controller
+participant "Redis Cache\n(ElastiCache)" as redis
+participant "Enterprise Org Master API\n(Azure)" as upstream
+
+client -> alb ++ : GET /organizations?organizationId=123\nAuthorization: Bearer <JWT>
+alb -> controller ++ : GET /organizations?organizationId=123
+
+controller -> redis ++ : GET organisation:123
+redis --> controller -- : (cache miss — nil)
+
+controller -> upstream ++ : GET /organisations?id=123\nAuthorization: Bearer <token>
+upstream --> controller -- : 200 OK\n{ Organisation JSON }
+
+controller -> redis ++ : SET organisation:123\n{ Organisation JSON }
+redis --> controller -- : OK
+
+controller --> alb -- : 200 OK\n{ Organisation JSON }
+alb --> client -- : 200 OK\n{ Organisation JSON }
+
+@enduml
