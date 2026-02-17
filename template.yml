@@ -61,7 +61,7 @@ Mappings:
   CertificateMap:
     # Update with the certificate ARN from Certificate Manager, which must exist in the same region.
     dev:
-      Value: 'arn:aws:acm:ap-southeast-2:277997488379:certificate/aea03194-72b8-426a-acc4-62efa92fd228'
+      Value: 'arn:aws:acm:ap-southeast-2:277997488379:certificate/de233b1b-5bab-4f34-a310-06a0b4a47817'
     test01:
       Value: 'arn:aws:acm:ap-southeast-2:728315971801:certificate/ec747203-8a4f-4d34-8309-658e8950ab7a'
     test002:
